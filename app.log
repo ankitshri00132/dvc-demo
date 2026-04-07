@@ -1,0 +1,35 @@
+2026-04-07 21:35:52,966 - data_ingestion - INFO - ===== Data Ingestion Stage Started =====
+2026-04-07 21:35:52,966 - data_ingestion - INFO - Loading parameters from params.yaml
+2026-04-07 21:35:52,967 - data_ingestion - INFO - Parameter loaded: test_size=0.3
+2026-04-07 21:35:52,968 - data_ingestion - INFO - Loading data from URL: https://drive.google.com/uc?export=download&id=1AqwldWGL5OwNXu0IvokGffzC-rPqm7df
+2026-04-07 21:35:59,345 - data_ingestion - INFO - Data loaded successfully. Shape: (9889, 7)
+2026-04-07 21:35:59,394 - data_ingestion - INFO - Data saved to data\raw: train=(6922, 7), test=(2967, 7)
+2026-04-07 21:35:59,394 - data_ingestion - INFO - ===== Data Ingestion Stage Completed =====
+2026-04-07 21:36:01,586 - data_preprocessing - INFO - ===== Data Preprocessing Stage Started =====
+2026-04-07 21:36:01,586 - data_preprocessing - INFO - Loading data from ./data/raw/train.csv
+2026-04-07 21:36:01,595 - data_preprocessing - INFO - Data loaded successfully. Shape: (6922, 7)
+2026-04-07 21:36:01,596 - data_preprocessing - INFO - Loading data from ./data/raw/test.csv
+2026-04-07 21:36:01,600 - data_preprocessing - INFO - Data loaded successfully. Shape: (2967, 7)
+2026-04-07 21:36:01,600 - data_preprocessing - INFO - Building transformer pipeline
+2026-04-07 21:36:01,600 - data_preprocessing - INFO - Transformer pipeline created successfully
+2026-04-07 21:36:01,601 - data_preprocessing - INFO - Applying transformations to training data...
+2026-04-07 21:36:03,428 - data_preprocessing - INFO - Applying transformations to test data...
+2026-04-07 21:36:04,175 - data_preprocessing - INFO - Data saved to data\processed: train=(6922, 11), test=(2967, 11)
+2026-04-07 21:36:04,175 - data_preprocessing - INFO - ===== Data Preprocessing Stage Completed =====
+2026-04-07 21:36:06,141 - model_building - INFO - ===== Model Building Stage Started =====
+2026-04-07 21:36:06,141 - model_building - INFO - Loading data from ./data/processed/train.csv
+2026-04-07 21:36:06,154 - model_building - INFO - Data loaded successfully. Shape: (6922, 11)
+2026-04-07 21:36:06,156 - model_building - INFO - Training data split: X_train=(6922, 10), y_train=(6922,)
+2026-04-07 21:36:06,156 - model_building - INFO - Training model: LinearRegression
+2026-04-07 21:36:06,168 - model_building - INFO - Model trained successfully
+2026-04-07 21:36:06,172 - model_building - INFO - Model saved to models\model.joblib
+2026-04-07 21:36:06,173 - model_building - INFO - ===== Model Building Stage Completed =====
+2026-04-07 21:36:08,101 - model_evaluation - INFO - ===== Model Evaluation Stage Started =====
+2026-04-07 21:36:08,101 - model_evaluation - INFO - Loading data from ./data/processed/test.csv
+2026-04-07 21:36:08,111 - model_evaluation - INFO - Data loaded successfully. Shape: (2967, 11)
+2026-04-07 21:36:08,112 - model_evaluation - INFO - Loading model from ./models/model.joblib
+2026-04-07 21:36:08,170 - model_evaluation - INFO - Model loaded successfully
+2026-04-07 21:36:08,170 - model_evaluation - INFO - Running model evaluation...
+2026-04-07 21:36:08,177 - model_evaluation - INFO - Metrics — R2 Score: 0.4543, MSE: 55182360711.3887
+2026-04-07 21:36:08,178 - model_evaluation - INFO - Metrics saved to metrics.json
+2026-04-07 21:36:08,179 - model_evaluation - INFO - ===== Model Evaluation Stage Completed =====
